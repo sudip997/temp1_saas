@@ -1,4 +1,5 @@
 import { Bento } from "@/components/sections/Bento";
+import { Cta } from "@/components/sections/Cta";
 import { FAQ } from "@/components/sections/Faq";
 import { Hero } from "@/components/sections/Hero2";
 import Pricing from "@/components/sections/Pricing";
@@ -14,6 +15,7 @@ export default function Home() {
       <Testimonials />
       <Pricing />
       <FAQ />
+      <Cta />
     </main>
   );
 }

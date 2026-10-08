@@ -2,11 +2,12 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { Check } from "lucide-react";
+// import { Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { Heading } from "../Heading";
 import { Description } from "../Description";
+import { IconCheck } from "@tabler/icons-react";
 
 type Cycle = "monthly" | "yearly";
 
@@ -201,7 +202,7 @@ export default function PricingSection() {
                     key={feature}
                     className="flex items-start gap-2.5 text-sm text-neutral-600 dark:text-neutral-300"
                   >
-                    <Check
+                    <IconCheck
                       className="mt-0.5 h-4 w-4 shrink-0"
                       style={{ color: "var(--primeblue)" }}
                     />

@@ -33,11 +33,11 @@ function OrbitRing({
 
   return (
     <div
-      className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
+      className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 "
       style={{ width: radius * 2, height: radius * 2 }}
     >
       {showGuide && (
-        <div className="absolute inset-0 rounded-full border border-dashed border-primary/15" />
+        <div className="absolute inset-0 rounded-full inset-shadow-[0_0_35px_20px_rgba(100,100,100,0.2)]" />
       )}
 
       {/* Rotating group carries all dots on this ring together */}
@@ -47,35 +47,34 @@ function OrbitRing({
         transition={{ duration, repeat: Infinity, ease: "linear" }}
       >
         {Array.from({ length: count }).map((_, i) => {
-          const angle = angleStep * i;
+          // -90 so dot 0 starts at the top of the circle (12 o'clock) instead of the right (3 o'clock)
+          const angleDeg = angleStep * i - 90;
+          const angleRad = (angleDeg * Math.PI) / 180;
+          const x = radius * Math.cos(angleRad);
+          const y = radius * Math.sin(angleRad);
+
           return (
             <div
               key={i}
-              className="absolute left-1/2 top-1/2"
+              className="absolute"
               style={{
-                width: 0,
-                height: 0,
-                transform: `rotate(${angle}deg)`,
+                left: `calc(50% + ${x}px)`,
+                top: `calc(50% + ${y}px)`,
+                transform: "translate(-50%, -50%)",
               }}
             >
-              <div
-                className="absolute"
-                style={{
-                  left: 0,
-                  top: -radius,
-                  transform: "translate(-50%, -50%)",
-                }}
+              {/* Counter-rotate so each dot stays upright as the ring spins.
+                  Position uses plain x/y (no static rotate()), so this fully
+                  cancels the ring's spin instead of leaving each dot tilted
+                  by its own position angle. */}
+              <motion.div
+                className="rounded-full bg-transparent flex items-center justify-center"
+                style={{ width: dotSize, height: dotSize }}
+                animate={{ rotate: reverse ? 360 : -360 }}
+                transition={{ duration, repeat: Infinity, ease: "linear" }}
               >
-                {/* Counter-rotate so each dot stays upright as the ring spins */}
-                <motion.div
-                  className="rounded-full bg-transparent flex items-center justify-center"
-                  style={{ width: dotSize, height: dotSize }}
-                  animate={{ rotate: reverse ? 360 : -360 }}
-                  transition={{ duration, repeat: Infinity, ease: "linear" }}
-                >
-                  {renderDot ? renderDot(i) : null}
-                </motion.div>
-              </div>
+                {renderDot ? renderDot(i) : null}
+              </motion.div>
             </div>
           );
         })}
@@ -99,7 +98,8 @@ interface OrbitingCirclesProps {
 
 export default function OrbitingCircles({
   clipHeight,
-  centerSize = 56,
+  //   centerSize = 56,
+  centerSize = 80,
   centerContent = null,
   className = "",
   inner = {},
@@ -127,15 +127,14 @@ export default function OrbitingCircles({
 
   return (
     <div
-      className={`relative w-full flex items-center justify-center overflow-hidden ${className}`}
+      className={`relative w-full flex items-center justify-center overflow-hidden pt-20 ${className}`}
       style={clipHeight ? { height: clipHeight } : undefined}
     >
       <div className="relative" style={{ width: stageSize, height: stageSize }}>
         {/* Center element */}
         <div
-          className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full
-                     bg-white/10 backdrop-blur-sm border border-white/20 flex items-center justify-center
-                     shadow-lg z-10"
+          className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full p-2
+                    inset-shadow-[0_0_15px_7px_rgba(100,100,100,0.2)] flex items-center justify-center z-20"
           style={{ width: centerSize, height: centerSize }}
         >
           {centerContent}

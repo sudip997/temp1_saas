@@ -25,7 +25,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Check, Circle } from "lucide-react";
+// import { Check, Circle } from "lucide-react";
+import { IconCheck, IconCircle } from "@tabler/icons-react";
 import { cn } from "@/lib/utils";
 
 type Step = {
@@ -188,7 +189,7 @@ export default function CommandWindow({
               {line.status !== "typing" && line.output && (
                 <div className="mt-1 flex items-center gap-1.5 pl-4 text-black/45 dark:text-white/45">
                   {line.status === "running" ? (
-                    <Circle
+                    <IconCircle
                       className="h-3 w-3 shrink-0 animate-spin text-black/30 dark:text-white/30"
                       strokeWidth={3}
                     />
@@ -203,7 +204,7 @@ export default function CommandWindow({
                       }}
                       className="flex h-3 w-3 shrink-0 items-center justify-center rounded-full bg-emerald-500/15 dark:bg-emerald-500/20"
                     >
-                      <Check
+                      <IconCheck
                         className="h-2 w-2 text-emerald-600 dark:text-emerald-400"
                         strokeWidth={4}
                       />

@@ -17,7 +17,8 @@
  */
 
 import { useReducedMotion, motion, type Variants } from "motion/react";
-import { Sparkle } from "lucide-react";
+// import { Sparkle } from "lucide-react";
+import { IconSparkle } from "@tabler/icons-react";
 import { cn } from "@/lib/utils";
 
 type Suggestion = {
@@ -164,7 +165,7 @@ export function AIActions() {
             }
             transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut" }}
           >
-            <Sparkle
+            <IconSparkle
               className="h-9 w-9 fill-blue-500 text-blue-500"
               strokeWidth={1}
             />

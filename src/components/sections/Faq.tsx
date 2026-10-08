@@ -2,9 +2,10 @@
 
 import { useId, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { Plus } from "lucide-react";
+// import { Plus } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Description } from "../Description";
+import { IconPlus } from "@tabler/icons-react";
 
 /* ---------------------------------------------------------------
    Content — founders only need to edit this block.
@@ -30,14 +31,14 @@ const FAQS: { q: string; a: string }[] = [
     q: "Can I switch plans later?",
     a: "Yes. Upgrade or downgrade at any time from your billing settings. Changes are prorated, so you only pay for what you use.",
   },
-  {
-    q: "What happens if I cancel?",
-    a: "You keep access until the end of your billing period. Your data stays available for export for 30 days after that.",
-  },
-  {
-    q: "Do you offer refunds?",
-    a: "If you are not happy in the first 30 days of a paid plan, email us and we will refund you in full.",
-  },
+  //   {
+  //     q: "What happens if I cancel?",
+  //     a: "You keep access until the end of your billing period. Your data stays available for export for 30 days after that.",
+  //   },
+  //   {
+  //     q: "Do you offer refunds?",
+  //     a: "If you are not happy in the first 30 days of a paid plan, email us and we will refund you in full.",
+  //   },
 ];
 
 /* ---------------------------------------------------------------
@@ -118,7 +119,7 @@ function FAQItem({
           aria-expanded={open}
           aria-controls={`${id}-panel`}
           onClick={onToggle}
-          className="flex w-full items-center justify-between gap-6 px-5 py-3.5 text-left outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primeblue sm:px-6 sm:py-4"
+          className="flex w-full items-center justify-between gap-6 px-5 py-3.5 text-left outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primeblue sm:px-6 sm:py-4 cursor-pointer"
         >
           <span className="text-[15px] font-medium text-foreground">
             {question}
@@ -138,7 +139,7 @@ function FAQItem({
                 : "text-muted-foreground",
             )}
           >
-            <Plus className="size-3.5" />
+            <IconPlus className="size-3.5" />
           </motion.span>
         </button>
       </h3>

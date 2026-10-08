@@ -2,10 +2,18 @@
 
 import Link from "next/link";
 import { useTheme } from "next-themes";
-import { ArrowRight, Menu, Moon, Sun, X } from "lucide-react";
+// import { ArrowRight, Menu, Moon, Sun, X } from "lucide-react";
+import {
+  IconArrowRight,
+  IconMenu,
+  IconMoon,
+  IconSun,
+  IconX,
+} from "@tabler/icons-react";
 import { Button } from "../ui/button";
 import { Container } from "../Container";
 import { useState } from "react";
+import { Logo } from "../Logo";
 
 const navItems = [
   {
@@ -56,7 +64,7 @@ export const Navbar = () => {
               text-lg font-semibold tracking-tight
             "
           >
-            <span
+            {/* <span
               className="
                 flex h-7 w-7 items-center justify-center
                 rounded-lg
@@ -66,13 +74,13 @@ export const Navbar = () => {
               "
             >
               S
-            </span>
-
+            </span> */}
+            <Logo />
             <span>Startup</span>
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden items-center gap-1 md:flex">
+          <div className="hidden items-center gap-3 md:flex">
             {navItems.map((item) => (
               <Link
                 key={item.title}
@@ -81,7 +89,7 @@ export const Navbar = () => {
                   rounded-lg
                   px-3 py-2
                   text-sm font-medium
-                  text-foreground/60
+                  text-foreground/65
                   transition-colors
                   hover:bg-foreground/5
                   hover:text-foreground
@@ -113,9 +121,10 @@ export const Navbar = () => {
                 text-foreground/60
                 hover:bg-foreground/5
                 hover:text-foreground
+				cursor-pointer
               "
             >
-              <Sun
+              <IconSun
                 className="
                   absolute
                   h-4.5 w-4.5
@@ -125,7 +134,7 @@ export const Navbar = () => {
                 "
               />
 
-              <Moon
+              <IconMoon
                 className="
                   absolute
                   h-4.5 w-4.5
@@ -158,10 +167,11 @@ export const Navbar = () => {
                 hover:shadow-blue-500/25
                 border-none
                 sm:flex
+				cursor-pointer
               "
             >
               Get started
-              <ArrowRight
+              <IconArrowRight
                 className="
                   ml-1.5
                   h-4 w-4
@@ -183,9 +193,9 @@ export const Navbar = () => {
               aria-expanded={isMenuOpen}
             >
               {isMenuOpen ? (
-                <X className="h-5 w-5" />
+                <IconX className="h-5 w-5" />
               ) : (
-                <Menu className="h-5 w-5" />
+                <IconMenu className="h-5 w-5" />
               )}
             </Button>
           </div>
@@ -212,7 +222,7 @@ export const Navbar = () => {
                 onClick={() => setIsMenuOpen(false)}
               >
                 Get started
-                <ArrowRight className="ml-2 h-4 w-4" />
+                <IconArrowRight className="ml-2 h-4 w-4" />
               </Button>
             </div>
           </div>

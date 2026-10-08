@@ -1,21 +1,37 @@
 "use client";
 
-import { Globe } from "lucide-react";
 import { Container } from "../Container";
 import OrbitingCircle from "../orbiting-circle";
 import { BentoCard } from "./bento-card";
 import { motion } from "motion/react";
-import OrbitingCircles from "../orbiting-circle2";
-import { Zap, Send, Mail, Atom, Aperture, Webhook, Phone } from "lucide-react";
+import OrbitingCircles from "../orbiting-circles";
+// import { Zap, Send, Mail, Atom, Aperture, Webhook, Phone } from "lucide-react";
+import {
+  IconBrandDocker,
+  IconBrandNextjs,
+  IconBrandNotion,
+  IconBrandPrisma,
+  IconBrandReact,
+  IconBrandWhatsapp,
+  IconDatabase,
+  IconMail,
+} from "@tabler/icons-react";
 import { AIActions } from "../ai-actions";
 import CommandWindow from "../command-window";
 import { Heading } from "../Heading";
 import { Description } from "../Description";
 import { BentoGraph } from "../bento-graph";
+import { Logo } from "../Logo";
 
 export const Bento = () => {
-  const innerIcons = [Webhook, Atom, Mail, Zap];
-  const outerIcons = [Mail, Zap, Phone, Send, Aperture];
+  const innerIcons = [IconDatabase, IconBrandReact, IconMail, IconBrandPrisma];
+  const outerIcons = [
+    IconMail,
+    IconBrandNotion,
+    IconBrandNextjs,
+    IconBrandWhatsapp,
+    IconBrandDocker,
+  ];
 
   return (
     <section className="py-14 sm:py-20">
@@ -38,41 +54,23 @@ export const Bento = () => {
                 more switching tabs
               </p>
             </BentoCard>
+
             <BentoCard className="px-12 pb-9">
-              {/* <OrbitingCircle
-              radius={80}
-              duration={6}
-              clipHeight={100}
-              centerContent={<Globe className="w-6 h-6 text-white" />}
-              dotContent={<span className="text-xs">✦</span>}
-            /> */}
-              <OrbitingCircles
-                clipHeight={400}
-                inner={{
-                  radius: 90,
-                  duration: 10,
-                  dotSize: 26,
-                  renderDot: (i) => {
-                    const Icon = innerIcons[i];
-                    return (
-                      <Icon className="w-5 h-5 text-primary/75 transform rotate-180" />
-                    );
-                  },
+              <div
+                className="pb-6"
+                style={{
+                  maskImage:
+                    "linear-gradient(to top, transparent 1%, black, black)",
+                  WebkitMaskImage:
+                    "linear-gradient(to top, transparent 1%, black, black)",
                 }}
-                outer={{
-                  radius: 150,
-                  duration: 20,
-                  dotSize: 30,
-                  renderDot: (i) => {
-                    const Icon = outerIcons[i];
-                    return <Icon className="w-6 h-6 text-primary/75" />;
-                  },
-                }}
-              />
-              <h3 className="font-semibold text-lg">Integrates Everywhere</h3>
+              >
+                <AIActions />
+              </div>
+              <h3 className="font-semibold text-lg">AI Growth Insights</h3>
               <p className="text-gray-500 dark:text-gray-400 mt-2 text-sm">
-                Work with the tools you already use and love. Connect your
-                favorite apps and services for a seamless workflow.
+                Actionable suggestions from your data, without digging into
+                spreadsheets or dashboards.
               </p>
             </BentoCard>
           </div>
@@ -85,13 +83,53 @@ export const Bento = () => {
                 for seamless interaction and productivity.
               </p>
             </BentoCard>
-            <BentoCard className="px-12 pb-9">
-              <AIActions />
-              <h3 className="font-semibold text-lg">AI Growth Insights</h3>
-              <p className="text-gray-500 dark:text-gray-400 mt-2 text-sm">
-                Actionable suggestions from your data, without digging into
-                spreadsheets or dashboards.
-              </p>
+            <BentoCard className="px-12 pb-9 overflow-hidden">
+              <div
+                style={{
+                  maskImage:
+                    "linear-gradient(to top, transparent 25%, black, black, black)",
+                  WebkitMaskImage:
+                    "linear-gradient(to top, transparent 25%, black, black, black)",
+                }}
+              >
+                <OrbitingCircles
+                  clipHeight={400}
+                  centerContent={<Logo />}
+                  inner={{
+                    radius: 110,
+                    duration: 20,
+                    dotSize: 26,
+                    renderDot: (i) => {
+                      const Icon = innerIcons[i];
+                      return (
+                        <div className="rounded-full p-2 border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 flex items-center justify-center">
+                          <Icon className="w-6 h-6 text-primary/80" />
+                        </div>
+                      );
+                    },
+                  }}
+                  outer={{
+                    radius: 200,
+                    duration: 30,
+                    dotSize: 30,
+                    renderDot: (i) => {
+                      const Icon = outerIcons[i];
+                      return (
+                        <div className="rounded-full p-2 border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900 flex items-center justify-center">
+                          <Icon className="w-7 h-7 text-primary/80" />
+                        </div>
+                      );
+                    },
+                  }}
+                />
+              </div>
+              <div className="-mt-10">
+                <h3 className="font-semibold text-lg">Integrates Everywhere</h3>
+                <p className="text-gray-500 dark:text-gray-400 mt-2 text-sm">
+                  Work with the tools you already use and love. Connect your
+                  favorite apps and services for a seamless workflow.
+                </p>
+              </div>
             </BentoCard>
           </div>
         </div>

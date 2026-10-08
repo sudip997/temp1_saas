@@ -132,6 +132,45 @@
   --sidebar-ring: oklch(0.556 0 0);
 }
 
+@property --badge-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes badge-spin {
+  to {
+    --badge-angle: 360deg;
+  }
+}
+
+.badge-border {
+  --badge-track: #e4e4e7;
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--background), var(--background)) padding-box,
+    conic-gradient(
+        from var(--badge-angle),
+        var(--badge-track) 0%,
+        var(--badge-track) 65%,
+        #3b82f6 85%,
+        #818cf8 95%,
+        var(--badge-track) 100%
+      )
+      border-box;
+  animation: badge-spin 7.5s linear infinite;
+}
+
+.dark .badge-border {
+  --badge-track: #27272a;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .badge-border {
+    animation: none;
+  }
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
